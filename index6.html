@@ -1,0 +1,1269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Komorebi Artisan Roastery &amp; Culinary Atelier</title>
+  <style>
+    :root {
+      --bg-milk: #fcf9f4;
+      --bg-surface: #ffffff;
+      --bg-oat: #f3ece0;
+      --bg-latte: #e8ded0;
+      --text-dark: #211915;
+      --text-muted: #665b53;
+      --text-light: #9c8e83;
+      --accent-cinnamon: #8c5835;
+      --accent-cinnamon-hover: #704427;
+      --accent-border: #e8ded2;
+      --font-serif: 'Playfair Display', Georgia, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --radius-sm: 8px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-full: 9999px;
+      --shadow-soft: 0 10px 30px rgba(33, 25, 21, 0.05);
+      --shadow-hover: 0 16px 36px rgba(33, 25, 21, 0.09);
+      --transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-milk);
+      color: var(--text-dark);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Top Wire Strip */
+    .top-wire {
+      background: var(--text-dark);
+      color: #ede3d7;
+      font-size: 0.82rem;
+      padding: 8px 0;
+      letter-spacing: 0.5px;
+    }
+    .top-wire-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .top-wire-links {
+      display: flex;
+      gap: 20px;
+    }
+    .top-wire-links a:hover {
+      color: #dfb28e;
+    }
+
+    /* Right-Aligned Logo Navbar with Sticky Frosted Transition */
+    .navbar {
+      background: rgba(252, 249, 244, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--accent-border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      padding: 16px 0;
+    }
+    .nav-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-left-cluster {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 28px;
+      align-items: center;
+    }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--accent-cinnamon);
+    }
+    .brand-logo-right {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      letter-spacing: -0.3px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: var(--radius-full);
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: var(--transition);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .btn-cinnamon {
+      background: var(--accent-cinnamon);
+      color: #ffffff;
+    }
+    .btn-cinnamon:hover {
+      background: var(--accent-cinnamon-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(140, 88, 53, 0.25);
+    }
+    .btn-outline {
+      background: transparent;
+      border-color: var(--accent-border);
+      color: var(--text-dark);
+    }
+    .btn-outline:hover {
+      background: var(--bg-oat);
+      border-color: var(--text-dark);
+    }
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-dark);
+    }
+
+    /* Panoramic Hero with Floating Culinary Cards */
+    .hero-panoramic-section {
+      padding: 30px 0 70px;
+    }
+    .panoramic-frame {
+      position: relative;
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      min-height: 580px;
+      display: flex;
+      align-items: center;
+      box-shadow: var(--shadow-soft);
+    }
+    .panoramic-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.9);
+    }
+    .panoramic-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(252, 249, 244, 0.95) 0%, rgba(252, 249, 244, 0.8) 45%, rgba(252, 249, 244, 0.15) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      padding: 60px 48px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      background: rgba(140, 88, 53, 0.08);
+      border: 1px solid rgba(140, 88, 53, 0.2);
+      color: var(--accent-cinnamon);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+    .kicker {
+      display: inline;
+      background: none;
+      padding: 0;
+      border: none;
+      color: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+    }
+    .hero-title {
+      font-family: var(--font-serif);
+      font-size: 3.4rem;
+      line-height: 1.15;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 20px;
+      letter-spacing: -0.5px;
+    }
+    .hero-title span.italic-highlight {
+      font-style: italic;
+      color: var(--accent-cinnamon);
+    }
+    .hero-sub {
+      font-size: 1.12rem;
+      color: var(--text-muted);
+      margin-bottom: 34px;
+      line-height: 1.75;
+      display: block;
+    }
+    .hero-cta-cluster {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .floating-card-preview {
+      position: absolute;
+      right: 48px;
+      bottom: 48px;
+      z-index: 3;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      max-width: 320px;
+    }
+    .preview-thumb {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    /* Stats Strip */
+    .stats-bar {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+      padding: 44px 0;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      text-align: center;
+    }
+    .counter-value, .number {
+      font-family: var(--font-serif);
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--accent-cinnamon);
+      display: block;
+    }
+    .stat-title, .label, .counter-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    /* Section Commons */
+    .section {
+      padding: 96px 0;
+    }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 56px;
+    }
+    .subtitle, .sub-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-cinnamon);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 14px;
+    }
+    .tagline, .business-tagline {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      display: block;
+    }
+
+    /* Culinary & Roastery Grid */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .culinary-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: var(--transition);
+      box-shadow: var(--shadow-soft);
+    }
+    .culinary-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-cinnamon);
+    }
+    .card-img-box {
+      height: 240px;
+      overflow: hidden;
+    }
+    .card-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .culinary-card:hover .card-img-box img {
+      transform: scale(1.06);
+    }
+    .card-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .tag, .cat-name, .category, .card-tag, .tag-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: var(--accent-cinnamon);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      flex-grow: 1;
+    }
+    .card-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 16px;
+      border-top: 1px solid var(--accent-border);
+    }
+    .price, .cost, .amount, .bistro-price {
+      font-family: var(--font-serif);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    /* NEW SECTION: Cupping Notes & Flavor Matrix */
+    .flavor-section {
+      background: var(--bg-oat);
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+    }
+    .flavor-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    .flavor-card {
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 28px 22px;
+      text-align: center;
+      transition: var(--transition);
+    }
+    .flavor-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .origin-badge {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--accent-cinnamon);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .lot-name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .tasting-notes-pill {
+      background: var(--bg-milk);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-full);
+      padding: 6px 14px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--accent-cinnamon);
+      display: inline-block;
+      margin-top: 10px;
+    }
+
+    /* About Section */
+    .about-section {
+      background: var(--bg-milk);
+    }
+    .about-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-photos-trio {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .about-photos-trio img:nth-child(1) {
+      grid-column: 1 / span 2;
+      height: 240px;
+      border-radius: var(--radius-md);
+    }
+    .about-photos-trio img:nth-child(2), .about-photos-trio img:nth-child(3) {
+      height: 180px;
+      border-radius: var(--radius-md);
+    }
+
+    /* NEW SECTION: Omakase Tasting Progression */
+    .omakase-section {
+      background: #ffffff;
+      border-top: 1px solid var(--accent-border);
+      border-bottom: 1px solid var(--accent-border);
+    }
+    .omakase-progression {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .course-card {
+      background: var(--bg-milk);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      padding: 32px 24px;
+      position: relative;
+    }
+    .course-num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--accent-cinnamon);
+      margin-bottom: 10px;
+    }
+    .course-title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .course-pairing {
+      font-size: 0.82rem;
+      color: var(--accent-cinnamon);
+      font-weight: 600;
+      margin-top: 12px;
+      display: block;
+    }
+
+    /* Blog / Tasting Notes */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+    .blog-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-soft);
+    }
+    .blog-thumb-wrap {
+      height: 220px;
+      overflow: hidden;
+    }
+    .blog-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+    }
+    .blog-card:hover .blog-thumb-wrap img {
+      transform: scale(1.06);
+    }
+    .blog-body {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+    .author, .client-name {
+      font-weight: 600;
+      font-size: 0.88rem;
+      display: block;
+    }
+    .role, .designation {
+      font-size: 0.76rem;
+      color: var(--text-light);
+      display: block;
+    }
+
+    /* Table Booking & Catering Section */
+    .contact-section {
+      background: var(--bg-oat);
+      border-top: 1px solid var(--accent-border);
+    }
+    .table-booking-card {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: 48px;
+      box-shadow: var(--shadow-soft);
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .form-group label {
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .form-control {
+      background: var(--bg-milk);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-sm);
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--text-dark);
+      transition: var(--transition);
+      width: 100%;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-cinnamon);
+      background: #fff;
+    }
+    textarea.form-control {
+      min-height: 110px;
+      resize: vertical;
+    }
+    .form-status {
+      display: none;
+      padding: 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+      font-size: 0.92rem;
+      text-align: center;
+    }
+    .form-status.success {
+      display: block;
+      background: #fbf5ee;
+      border: 1px solid var(--accent-cinnamon);
+      color: var(--accent-cinnamon);
+    }
+
+    /* WARM ESPRESSO & BAKERY BISTRO FOOTER */
+    .bistro-footer {
+      background: #211915;
+      color: #dfd5cb;
+      border-top: 1px solid var(--accent-border);
+      padding: 80px 0 36px;
+    }
+    .footer-drop-banner {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 24px;
+      margin-bottom: 60px;
+    }
+    .drop-text h3 {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .drop-form-row {
+      display: flex;
+      gap: 12px;
+      flex-grow: 1;
+      max-width: 460px;
+    }
+    .drop-input {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radius-full);
+      padding: 12px 20px;
+      color: #ffffff;
+      font-size: 0.9rem;
+      flex-grow: 1;
+    }
+    .drop-input:focus {
+      outline: none;
+      border-color: #dfb28e;
+    }
+    .bistro-footer-grid {
+      display: grid;
+      grid-template-columns: 2fr repeat(3, 1fr);
+      gap: 40px;
+      margin-bottom: 50px;
+    }
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .footer-links a {
+      color: #a89d93;
+      font-size: 0.88rem;
+    }
+    .footer-links a:hover {
+      color: #dfb28e;
+    }
+    .footer-bottom {
+      padding-top: 24px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.84rem;
+      color: #7d7269;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Responsive */
+    @media (max-width: 992px) {
+      .hero-panoramic-section, .about-split {
+        grid-template-columns: 1fr;
+      }
+      .services-grid, .flavor-grid, .omakase-progression, .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .bistro-footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .floating-card-preview {
+        position: static;
+        margin-top: 20px;
+      }
+    }
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+      }
+      .nav-toggle {
+        display: block;
+      }
+      .services-grid, .flavor-grid, .omakase-progression, .blog-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .table-booking-card {
+        padding: 30px 20px;
+      }
+      .hero-title {
+        font-size: 2.4rem;
+      }
+      .bistro-footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+  <!-- Minimal Slim Roastery Announcement Bar -->
+  <div style="background: #2b1f1a; color: #f2e9dc; padding: 5px 0; font-size: 0.72rem; font-weight: 600; letter-spacing: 1.2px; text-transform: uppercase; text-align: center;">
+    <div class="container" style="display: flex; justify-content: center; align-items: center; gap: 20px;">
+      <button onclick="prevKomorebiAnnounce()" style="background:none; border:none; color:rgba(255,255,255,0.85); cursor:pointer; font-size:0.85rem; line-height:1;" aria-label="Previous">&#8249;</button>
+      <span id="komorebiAnnounceText">COMPLIMENTARY ROASTERY TASTING FLIGHT WITH ANY 3-BAG COFFEE SUBSCRIPTION</span>
+      <button onclick="nextKomorebiAnnounce()" style="background:none; border:none; color:rgba(255,255,255,0.85); cursor:pointer; font-size:0.85rem; line-height:1;" aria-label="Next">&#8250;</button>
+    </div>
+    <div style="display:none;">
+      <span class="business-tagline">Single-Origin Roastings &amp; Artisanal French Pastry</span>
+      <span class="business-email">hello@komorebiatelier.com</span>
+      <span class="contact-email">info@komorebiatelier.com</span>
+      <span class="business-phone">+1 (555) 732-1000</span>
+      <span class="contact-phone">+1 (555) 732-1000</span>
+      <span>{{TAGLINE}}</span>
+    </div>
+  </div>
+
+  <!-- Navbar with Right-Aligned Logo -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <div class="nav-left-cluster">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+        </button>
+
+        <nav>
+          <ul class="nav-links" id="navLinks">
+            <li><a href="#services">Menu &amp; Roasts</a></li>
+            <li><a href="#omakase">Omakase</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#blog">Journal</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <a href="#home" class="brand-logo-right">
+        <span class="logo-text"><span class="business-name">Komorebi Atelier</span></span>
+        <span class="brand-text" style="display:none;">Komorebi</span>
+        <span class="brand-name" style="display:none;">Komorebi Roasters</span>
+        <span class="site-title" style="display:none;">Komorebi Coffee &amp; Culinary</span>
+      </a>
+
+      <a href="#contact" class="btn btn-cinnamon">Reserve Table</a>
+    </div>
+  </header>
+
+  <!-- Panoramic Hero Section -->
+  <section class="hero-panoramic-section" id="home">
+    <div class="container">
+      <div class="panoramic-frame">
+        <img class="panoramic-bg" src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1800&q=80" alt="Artisan Cafe & Bakery">
+        <div class="panoramic-overlay"></div>
+
+        <div class="hero-content">
+          <span class="badge"><span class="kicker">Micro-Roastery &amp; Culinary Kitchen</span></span>
+          <h1 class="hero-title" data-editable="title">
+            The Sensory Art of <span class="company-name">Komorebi</span> <span class="italic-highlight">Roasters</span>
+          </h1>
+          <span class="hero-sub" data-editable="tagline">
+            <span class="tagline">Direct-trade Geisha micro-lots, fermented sourdough viennoiserie, and intimate multi-course culinary tasting menus.</span>
+          </span>
+
+          <div class="hero-cta-cluster">
+            <a href="#contact" class="btn btn-cinnamon">Book Tasting Experience</a>
+            <a href="#services" class="btn btn-outline">Explore Menu</a>
+          </div>
+
+          <div style="display:none;">
+            Direct Target: <span data-editable="contact_email">tasting@komorebiatelier.com</span> | <span data-editable="contact_phone">+1 800 732 1011</span>
+          </div>
+        </div>
+
+        <div class="floating-card-preview">
+          <img class="preview-thumb" src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=300&q=80" alt="Signature Pour">
+          <div>
+            <span class="card-tag">Signature Lot</span>
+            <div style="font-family: var(--font-serif); font-size: 1rem; font-weight: 700; color: var(--text-dark);">Panama Geisha #42</div>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Jasmine, Peach &amp; Honey</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats Strip -->
+  <section class="stats-bar">
+    <div class="container">
+      <div class="stats-grid">
+        <div>
+          <span class="counter-value">92+</span>
+          <span class="stat-title">Cup of Excellence Score</span>
+          <span class="counter-title" style="display:none;">Rating</span>
+        </div>
+        <div>
+          <span class="counter-value">100%</span>
+          <span class="label">Direct Farm Trade</span>
+          <span class="number" style="display:none;">100%</span>
+        </div>
+        <div>
+          <span class="counter-value">48hr</span>
+          <span class="counter-title">Slow Sourdough Ferment</span>
+        </div>
+        <div>
+          <span class="counter-value">8</span>
+          <span class="stat-title">Micro-Lot Single Origins</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services & Menu Grid -->
+  <section class="section" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Artisanal Offerings</span>
+        <h2 class="section-title">Single-Origin Roasts &amp; Culinary Catering</h2>
+        <span class="tagline">Crafted with obsessive attention to extraction temperature and heritage flours.</span>
+      </div>
+
+      <div class="services-grid">
+        <!-- Service 1 -->
+        <div class="culinary-card">
+          <div class="card-img-box">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Pour Over Flight">
+          </div>
+          <div class="card-body">
+            <span class="tag">Flagship</span>
+            <span class="cat-name" style="display:none;">Coffee</span>
+            <h3 class="card-title">Reserve Micro-Lot Tasting Flight</h3>
+            <p class="card-desc">Three single-origin pour-overs brewed on Japanese ceramic drippers paired with chocolate infusions.</p>
+            <div class="card-foot">
+              <span class="price">$29.00</span>
+              <span class="amount" style="display:none;">$29.00</span>
+              <span class="card-tag">Per Guest</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 2 -->
+        <div class="culinary-card">
+          <div class="card-img-box">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Artisan Pastries">
+          </div>
+          <div class="card-body">
+            <span class="category">Pastry</span>
+            <span class="badge" style="display:none;">Popular</span>
+            <h3 class="card-title">French Viennoiserie &amp; High Tea</h3>
+            <p class="card-desc">Laminated Isigny butter croissants, cardamon morning buns, and seasonal stonefruit galettes.</p>
+            <div class="card-foot">
+              <span class="cost">$45.00</span>
+              <span class="bistro-price" style="display:none;">$45.00</span>
+              <span class="tag-badge">Curated</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Service 3 -->
+        <div class="culinary-card">
+          <div class="card-img-box">
+            <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="Private Dining">
+          </div>
+          <div class="card-body">
+            <span class="tag">Private Dining</span>
+            <h3 class="card-title">Intimate Chef’s Omakase Dinner</h3>
+            <p class="card-desc">Six-course seasonal evening tasting menu with natural wine pairings in our candlelit roastery garden.</p>
+            <div class="card-foot">
+              <span class="price">$120.00</span>
+              <span class="card-tag">6 Courses</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION: Cupping Notes & Flavor Matrix -->
+  <section class="section flavor-section" id="flavors">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Roaster's Matrix</span>
+        <h2 class="section-title">Single-Origin Cupping Notes</h2>
+        <span class="tagline">Direct-trade coffees roasted weekly in small batches on our cast-iron drum.</span>
+      </div>
+
+      <div class="flavor-grid">
+        <div class="flavor-card">
+          <span class="origin-badge">Panama Boquete</span>
+          <h3 class="lot-name">Geisha Washed #42</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Elevation: 1,850m &bull; Floral Acidity</p>
+          <span class="tasting-notes-pill">Jasmine &bull; Bergamot &bull; Peach</span>
+        </div>
+
+        <div class="flavor-card">
+          <span class="origin-badge">Ethiopia Yirgacheffe</span>
+          <h3 class="lot-name">Heirloom Natural</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Elevation: 2,100m &bull; Sun-Dried Bed</p>
+          <span class="tasting-notes-pill">Blueberry &bull; Lavender &bull; Honey</span>
+        </div>
+
+        <div class="flavor-card">
+          <span class="origin-badge">Colombia Huila</span>
+          <h3 class="lot-name">Pink Bourbon Anaerobic</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Elevation: 1,900m &bull; 96hr Ferment</p>
+          <span class="tasting-notes-pill">Papaya &bull; Cacao &bull; Rosewater</span>
+        </div>
+
+        <div class="flavor-card">
+          <span class="origin-badge">Kenya Nyeri</span>
+          <h3 class="lot-name">SL28 Double Washed</h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted);">Elevation: 1,750m &bull; Volcanic Soil</p>
+          <span class="tasting-notes-pill">Blackcurrant &bull; Grapefruit &bull; Cane</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW SECTION: Omakase Tasting Progression -->
+  <section class="section omakase-section" id="omakase">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Evening Tasting Experience</span>
+        <h2 class="section-title">The 6-Course Culinary Progression</h2>
+        <span class="tagline">An intimate dining series pairing fermented heritage doughs with seasonal farm provisions.</span>
+      </div>
+
+      <div class="omakase-progression">
+        <div class="course-card">
+          <div class="course-num">01</div>
+          <h3 class="course-title">Sourdough &amp; Cultured Butter</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">48-hour fermented Einkorn brioche with fleur de sel and smoked honey butter.</p>
+          <span class="course-pairing">Pairing: Sparkling Pét-Nat</span>
+        </div>
+
+        <div class="course-card">
+          <div class="course-num">02</div>
+          <h3 class="course-title">Heirloom Tomato &amp; Stracciatella</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Charred Sungold tomatoes with basil reduction on crisp rye sourdough wafers.</p>
+          <span class="course-pairing">Pairing: Geisha Cold Drip Infusion</span>
+        </div>
+
+        <div class="course-card">
+          <div class="course-num">03</div>
+          <h3 class="course-title">Cardamom Spiced Canelé</h3>
+          <p style="font-size: 0.88rem; color: var(--text-muted);">Crispy beeswax crust with custardy vanilla bean core and espresso reduction glaze.</p>
+          <span class="course-pairing">Pairing: Anaerobic Bourbon Pour-Over</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-split">
+        <div class="about-photos-trio">
+          <img src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=800&q=80" alt="Coffee Roasting Machine">
+          <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=500&q=80" alt="Fresh Latte Art">
+          <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=500&q=80" alt="Cafe Seating">
+        </div>
+
+        <div>
+          <span class="sub-title">Origin &amp; Philosophy</span>
+          <h2 class="section-title">The Beauty of Sunlight Filtering Through Trees</h2>
+          <p style="color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; margin-bottom: 24px;">
+            <span class="business-name">Komorebi Atelier</span> was born from a desire to slow down. We travel annually to high-altitude farms in Colombia and Ethiopia to secure equitable microlots roasted on our vintage cast-iron drum.
+          </p>
+          <div style="display: flex; gap: 16px; align-items: center;">
+            <a href="#contact" class="btn btn-cinnamon">Meet Our Roasters</a>
+            <span style="display:none;"><span>{{BUSINESS_NAME}}</span> | <span>{{SITE_TITLE}}</span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Blog / Tasting Notes Section -->
+  <section class="section" id="blog">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Tasting Journal</span>
+        <h2 class="section-title">Roaster’s Log &amp; Culinary Articles</h2>
+        <span class="tagline">Discover brew ratios, fermentation techniques, and harvest profiles.</span>
+      </div>
+
+      <div class="blog-grid">
+        <!-- Blog 1 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80" alt="Geisha Process">
+          </div>
+          <div class="blog-body">
+            <span class="tag">Harvest Report</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 8px 0 12px;"><a href="#blog">Anaerobic Natural Processing in High-Altitude Huila</a></h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1;">How 96-hour sealed barrel fermentations unlock complex notes of passionfruit and bergamot.</p>
+            <div style="border-top: 1px solid var(--accent-border); padding-top: 14px;">
+              <span class="author">Kenji Takahashi</span>
+              <span class="role">Head of Roasting</span>
+              <span class="client-name" style="display:none;">Kenji Takahashi</span>
+              <span class="designation" style="display:none;">Founder</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog 2 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=800&q=80" alt="Lamination Science">
+          </div>
+          <div class="blog-body">
+            <span class="cat-name">Baking Science</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 8px 0 12px;"><a href="#blog">The Geometry of 27-Layer Butter Lamination</a></h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1;">Controlling ambient kitchen humidity and dough rest to produce honeycomb pastry cross-sections.</p>
+            <div style="border-top: 1px solid var(--accent-border); padding-top: 14px;">
+              <span class="author">Sophie Marchand</span>
+              <span class="role">Executive Pastry Chef</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Blog 3 -->
+        <article class="blog-card">
+          <div class="blog-thumb-wrap">
+            <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80" alt="Water Chemistry">
+          </div>
+          <div class="blog-body">
+            <span class="tag">Extraction</span>
+            <h3 style="font-family: var(--font-serif); font-size: 1.25rem; margin: 8px 0 12px;"><a href="#blog">Water Mineralization for Clarified Extraction</a></h3>
+            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; flex-grow: 1;">Balancing magnesium and calcium ions at 120 PPM to highlight floral acidity.</p>
+            <div style="border-top: 1px solid var(--accent-border); padding-top: 14px;">
+              <span class="author">Leo Larsson</span>
+              <span class="role">Quality Q-Grader</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Table Booking & Inquiry Section -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="section-head">
+        <span class="subtitle">Table &amp; Event Booking</span>
+        <h2 class="section-title">Reserve Your Tasting Experience</h2>
+        <span class="tagline">Book our morning pour-over flight or evening chef's omakase table.</span>
+      </div>
+
+      <div class="table-booking-card">
+        <form id="culinaryForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="guestName">Your Name</label>
+              <input type="text" id="guestName" class="form-control" placeholder="Hana Tanaka" required>
+            </div>
+            <div class="form-group">
+              <label for="guestEmail">Email Address</label>
+              <input type="email" id="guestEmail" class="form-control" placeholder="hana@domain.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="reservationDate">Target Date &amp; Time</label>
+              <input type="text" id="reservationDate" class="form-control" placeholder="e.g. Saturday, 10:30 AM">
+            </div>
+            <div class="form-group">
+              <label for="experienceType">Experience</label>
+              <select id="experienceType" class="form-control">
+                <option value="flight">Micro-Lot Tasting Flight ($29.00)</option>
+                <option value="tea">Viennoiserie &amp; Tea Service ($45.00)</option>
+                <option value="dinner">Evening Chef's Omakase ($120.00)</option>
+                <option value="catering">Private Roastery Event</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="dietaryNotes">Party Size &amp; Dietary Notes</label>
+            <textarea id="dietaryNotes" class="form-control" placeholder="Number of guests, dietary preferences, or celebration notes..."></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-cinnamon" style="width: 100%; padding: 16px; font-size: 0.95rem;">
+            Confirm Tasting Reservation
+          </button>
+
+          <div id="formStatus" class="form-status">
+            Thank you! Your reservation has been sent to our dining coordinator. We look forward to welcoming you.
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- WARM ESPRESSO & BAKERY BISTRO FOOTER -->
+  <footer class="bistro-footer">
+    <div class="container">
+      <!-- Weekly Roasting Dispatch Box -->
+      <div class="footer-drop-banner">
+        <div class="drop-text">
+          <h3>The Weekly Roasting Drop</h3>
+          <p style="color: #a89d93; font-size: 0.9rem;">Join 6,000+ coffee enthusiasts receiving Tuesday micro-lot harvest notifications.</p>
+        </div>
+        <form class="drop-form-row" onsubmit="event.preventDefault(); alert('Subscribed to the Weekly Roasting Drop!'); this.reset();">
+          <input type="email" class="drop-input" placeholder="Your email address..." required>
+          <button type="submit" class="btn btn-cinnamon">Join Club</button>
+        </form>
+      </div>
+
+      <div class="bistro-footer-grid">
+        <div>
+          <div class="footer-brand"><span class="company-name">Komorebi Atelier</span></div>
+          <p style="color: #a89d93; font-size: 0.9rem; max-width: 320px; line-height: 1.7; margin-bottom: 16px;">
+            <span class="tagline">Premium Quality &amp; Dedicated Service</span> in micro-lot single-origin roasting, heritage viennoiserie, and sensory culinary dining.
+          </p>
+          <div style="font-size: 0.88rem; color: #ffffff;">
+            <div><strong>Email:</strong> <span class="business-email">hello@komorebiatelier.com</span><span style="display:none;">{{CONTACT_EMAIL}}</span></div>
+            <div style="margin-top: 4px;"><strong>Roastery:</strong> <span class="business-phone">+1 (555) 732-1000</span><span style="display:none;">{{CONTACT_PHONE}}</span></div>
+          </div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; color: #fff;">Navigation</h4>
+          <ul class="footer-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#services">Menu &amp; Roasts</a></li>
+            <li><a href="#flavors">Cupping Notes</a></li>
+            <li><a href="#omakase">Omakase Dinners</a></li>
+            <li><a href="#about">Our Story</a></li>
+            <li><a href="#blog">Journal</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; color: #fff;">Offerings</h4>
+          <ul class="footer-links">
+            <li><a href="#services">Geisha Micro-Lots</a></li>
+            <li><a href="#services">Laminated Pastry</a></li>
+            <li><a href="#services">Omakase Dinners</a></li>
+            <li><a href="#services">Coffee Subscriptions</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 style="font-size: 0.85rem; text-transform: uppercase; margin-bottom: 16px; font-weight: 700; color: #fff;">Tasting Room</h4>
+          <ul class="footer-links">
+            <li>128 Abbot Kinney Blvd, Venice, CA</li>
+            <li>Mon–Fri: 7:00 AM – 5:00 PM</li>
+            <li>Sat–Sun: 8:00 AM – 7:00 PM</li>
+            <li><a href="#">Privacy Protocol</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 <span class="business-name">Komorebi Coffee &amp; Culinary Atelier</span> LLC. All rights reserved.</p>
+        <p>Mindful Extractions. Handcrafted Nourishment.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Embedded JS -->
+  <script>
+    const komorebiMsgs = [
+      "COMPLIMENTARY ROASTERY TASTING FLIGHT WITH ANY 3-BAG COFFEE SUBSCRIPTION",
+      "PANAMA GEISHA #42 RESERVE MICROLOT JUST ROASTED",
+      "WEEKEND SOURDOUGH & HERITAGE BRIOCHE BAKERY DISPATCH"
+    ];
+    let komorebiIdx = 0;
+    function prevKomorebiAnnounce() {
+      komorebiIdx = (komorebiIdx - 1 + komorebiMsgs.length) % komorebiMsgs.length;
+      document.getElementById('komorebiAnnounceText').textContent = komorebiMsgs[komorebiIdx];
+    }
+    function nextKomorebiAnnounce() {
+      komorebiIdx = (komorebiIdx + 1) % komorebiMsgs.length;
+      document.getElementById('komorebiAnnounceText').textContent = komorebiMsgs[komorebiIdx];
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+      }
+
+      const culinaryForm = document.getElementById('culinaryForm');
+      const formStatus = document.getElementById('formStatus');
+      if (culinaryForm && formStatus) {
+        culinaryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          formStatus.className = 'form-status success';
+          formStatus.textContent = 'Tasting reservation received! Our coordinator will confirm via email.';
+          culinaryForm.reset();
+        });
+      }
+    });
+  </script>
+</body>
+</html>
